@@ -344,15 +344,16 @@ func setNoteTags(ctx context.Context, tx *sql.Tx, noteID string, tagIDs []string
 		return err
 	}
 
-	for _, tagID := range tagIDs {
-		_, err := tx.ExecContext(ctx, `
-			INSERT INTO note_tags (note_id, tag_id) VALUES ($1, $2)
-		`, noteID, tagID)
-		if err != nil {
-			return err
-		}
+	if len(tagIDs) == 0 {
+		return nil
 	}
-	return nil
+
+	_, err = tx.ExecContext(ctx, `
+		INSERT INTO note_tags (note_id, tag_id)
+		SELECT $1::uuid, tag_id
+		FROM unnest($2::uuid[]) AS tags(tag_id)
+	`, noteID, pq.Array(tagIDs))
+	return err
 }
 
 func loadTagsForNotes(ctx context.Context, db *sql.DB, notes []Note) error {
