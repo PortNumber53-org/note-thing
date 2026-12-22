@@ -1,6 +1,4 @@
 import { useNotesStore } from '@/stores/notes-store'
-import { Button } from '@/components/ui/button'
-import { RotateCcw, Trash2 } from 'lucide-react'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { cn } from '@/lib/utils'
 
@@ -13,13 +11,13 @@ function stripMarkdown(text: string) {
     .replace(/^[-*+]\s+/gm, '')
     .replace(/^\d+\\?\.\s+/gm, '')
     .replace(/^---+$/gm, '')
-    .replace(/\\([.!#*_`~[\]()>+\-])/g, '$1')
+    .replace(/\\([.!#*_`~[\]()>+-])/g, '$1')
     .replace(/[*_`~[\]]/g, '')
     .trim()
 }
 
 export function TrashList({ activeId, onSelect }: { activeId: string | null; onSelect: (id: string) => void }) {
-  const { notes, restoreNote, permanentDeleteNote } = useNotesStore()
+  const { notes } = useNotesStore()
 
   return (
     <ScrollArea className="flex-1">

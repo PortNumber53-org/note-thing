@@ -3,7 +3,6 @@ import { useNotesStore } from '@/stores/notes-store'
 import { useThemeStore } from '@/stores/theme-store'
 import { TrashList } from '@/components/trash/trash-list'
 import { Button } from '@/components/ui/button'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { RotateCcw, Trash2, FileText } from 'lucide-react'
 import MDEditor from '@uiw/react-md-editor'
 

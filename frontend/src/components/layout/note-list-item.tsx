@@ -16,7 +16,7 @@ export function NoteListItem({ note, isActive, onClick }: Props) {
     .replace(/^[-*+]\s+/gm, '')
     .replace(/^\d+\\?\.\s+/gm, '')
     .replace(/^---+$/gm, '')
-    .replace(/\\([.!#*_`~[\]()>+\-])/g, '$1')
+    .replace(/\\([.!#*_`~[\]()>+-])/g, '$1')
     .replace(/[*_`~[\]]/g, '')
     .trim()
     .slice(0, 120)
