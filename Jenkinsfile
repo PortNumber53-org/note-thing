@@ -49,6 +49,7 @@ pipeline {
 			steps {
 				withCredentials([
 					string(credentialsId: 'cloudflare-api-token', variable: 'CLOUDFLARE_API_TOKEN'),
+					string(credentialsId: 'cloudflare-account-id', variable: 'CLOUDFLARE_ACCOUNT_ID'),
 					string(credentialsId: 'prod-backend-url-note-thing', variable: 'BACKEND_URL'),
 					string(credentialsId: 'prod-database-url-note-thing', variable: 'DATABASE_URL'),
 					string(credentialsId: 'prod-google-client-id-note-thing', variable: 'GOOGLE_CLIENT_ID'),
@@ -60,6 +61,7 @@ pipeline {
 						cd frontend
 						export CF_API_TOKEN="$CLOUDFLARE_API_TOKEN"
 						export CLOUDFLARE_API_TOKEN="$CLOUDFLARE_API_TOKEN"
+						export CLOUDFLARE_ACCOUNT_ID="$CLOUDFLARE_ACCOUNT_ID"
 						export BACKEND_URL="$BACKEND_URL"
 						export DATABASE_URL="$DATABASE_URL"
 						export GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID"
